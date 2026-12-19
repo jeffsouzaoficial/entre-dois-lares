@@ -23,6 +23,17 @@ const MENSAGEM_AGENDAR = 'Olá, Jefferson! Vi a sua página e quero agendar a mi
    Vazio = o Pixel não é carregado. */
 const META_PIXEL_ID = '1510487197872403';
 
+/* Mensagem por anúncio: o nome à esquerda é o NOME DO ANÚNCIO no Gerenciador.
+   Quem chega por esse anúncio manda a frase da direita.
+   Anúncio que não está na lista (ou visita sem anúncio) = mensagem normal acima. */
+const MENSAGENS_ANUNCIO = {
+  'A1-saudade': 'Olá, Jefferson! Vi o seu anúncio sobre a saudade de quem mora fora e quero agendar a minha primeira sessão.',
+  'A2-ficar-voltar': 'Olá, Jefferson! Vi o seu anúncio sobre ficar ou voltar para o Brasil e quero agendar a minha primeira sessão.',
+  'A3-fim-de-ano': 'Olá, Jefferson! Vi o seu anúncio sobre as festas longe da família e quero agendar a minha primeira sessão.',
+  'A4-video': 'Olá, Jefferson! Vi o seu vídeo e quero agendar a minha primeira sessão.',
+  'A5-fe': 'Olá, Jefferson! Vi o seu anúncio sobre fé e terapia e quero agendar a minha primeira sessão.'
+};
+
 /* Textos da lista de espera */
 const TEXTO_LISTA_ESPERA = 'Entrar na lista de espera';
 const MENSAGEM_LISTA_ESPERA = 'Olá, Jefferson! Vi a sua página e quero entrar na lista de espera para a primeira sessão.';
@@ -49,6 +60,14 @@ const CHAVE_TEMPO = 'edl_tempo_video';
   /* ---------- Modo de teste: ?reset apaga o tempo salvo do vídeo ---------- */
   const params = new URLSearchParams(window.location.search);
   if (params.has('reset')) removerStorage(CHAVE_TEMPO);
+
+  /* O Meta abre a página com ?utm_content=NOME-DO-ANUNCIO.
+     Se o anúncio estiver em MENSAGENS_ANUNCIO, o botão usa a frase dele.
+     Nada é enviado ao Meta: a informação só aparece na mensagem do WhatsApp. */
+  const anuncio = params.get('utm_content') || '';
+  const mensagemDoAnuncio = Object.prototype.hasOwnProperty.call(MENSAGENS_ANUNCIO, anuncio)
+    ? MENSAGENS_ANUNCIO[anuncio]
+    : null;
 
   /* =========================================================
      PIXEL DA META
@@ -124,7 +143,7 @@ const CHAVE_TEMPO = 'edl_tempo_video';
 
       if (VAGAS_ABERTAS) {
         botao.textContent = botao.dataset.texto;
-        botao.href = linkWhatsapp(MENSAGEM_AGENDAR);
+        botao.href = linkWhatsapp(mensagemDoAnuncio || MENSAGEM_AGENDAR);
       } else {
         botao.textContent = botao.dataset.textoEspera || TEXTO_LISTA_ESPERA;
         botao.href = linkWhatsapp(MENSAGEM_LISTA_ESPERA);

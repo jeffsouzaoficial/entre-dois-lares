@@ -1211,6 +1211,12 @@ strong {
   color: var(--laranja-escuro);
 }
 
+.hero__sem-compromisso {
+  margin-top: 12px;
+  font-size: 15px;
+  color: var(--texto);
+}
+
 /* Foto com bordas que somem no fundo */
 .hero__foto {
   position: relative;

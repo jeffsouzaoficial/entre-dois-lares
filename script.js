@@ -17,7 +17,7 @@ const VAGAS_ABERTAS = true;
 const WHATSAPP_NUMERO = '5538998240780';
 
 /* Mensagem que já aparece escrita quando a pessoa abre o WhatsApp */
-const MENSAGEM_AGENDAR = 'Olá, Jefferson! Vi a sua página e quero agendar a minha primeira sessão.';
+const MENSAGEM_AGENDAR = 'Olá, Jefferson! Vi a sua página e queria saber como funciona a primeira sessão.';
 
 /* Pixel da Meta: cole aqui o número do seu Pixel (ex.: '123456789012345').
    Vazio = o Pixel não é carregado. */
@@ -27,11 +27,11 @@ const META_PIXEL_ID = '1510487197872403';
    Quem chega por esse anúncio manda a frase da direita.
    Anúncio que não está na lista (ou visita sem anúncio) = mensagem normal acima. */
 const MENSAGENS_ANUNCIO = {
-  'A1-saudade': 'Olá, Jefferson! Me identifiquei com o que você falou sobre a saudade de quem mora fora e quero agendar a minha primeira sessão.',
-  'A2-ficar-voltar': 'Olá, Jefferson! Me identifiquei com o que você falou sobre ficar ou voltar para o Brasil e quero agendar a minha primeira sessão.',
-  'A3-fim-de-ano': 'Olá, Jefferson! Me identifiquei com o que você falou sobre passar as festas longe da família e quero agendar a minha primeira sessão.',
-  'A4-video': 'Olá, Jefferson! Assisti ao seu vídeo e quero agendar a minha primeira sessão.',
-  'A5-fe': 'Olá, Jefferson! Me identifiquei com o que você falou sobre fé e terapia e quero agendar a minha primeira sessão.'
+  'A1-saudade': 'Olá, Jefferson! Me identifiquei com o que você falou sobre a saudade de quem mora fora e queria saber como funciona a primeira sessão.',
+  'A2-ficar-voltar': 'Olá, Jefferson! Me identifiquei com o que você falou sobre ficar ou voltar para o Brasil e queria saber como funciona a primeira sessão.',
+  'A3-fim-de-ano': 'Olá, Jefferson! Me identifiquei com o que você falou sobre passar as festas longe da família e queria saber como funciona a primeira sessão.',
+  'A4-video': 'Olá, Jefferson! Assisti ao seu vídeo e queria saber como funciona a primeira sessão.',
+  'A5-fe': 'Olá, Jefferson! Me identifiquei com o que você falou sobre fé e terapia e queria saber como funciona a primeira sessão.'
 };
 
 /* Textos da lista de espera */
